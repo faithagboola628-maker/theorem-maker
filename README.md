@@ -1,14 +1,12 @@
-# Automated Theorem Prover Pro
+# Theorem Prover
 
-A propositional-logic theorem prover based on **resolution refutation**.
+This is a propositional-logic theorem prover that is based on resolution refutations. It accepts premises and a conclusion, then converts the problem to CNF, adds the negation of the conclusion, and searches for the empty clause, which, once found, means the conclusion is a logical consequence of the premises.
 
-It accepts premises and a conclusion, converts the problem to conjunctive normal form (CNF), adds the negation of the conclusion, and searches for the empty clause. Finding the empty clause means the premises entail the conclusion.
 
-## Requirements
+## Prerequisites
 - Python 3.10+
-- No third-party packages
 
-## Run it
+## Installation
 
 From this directory:
 
@@ -46,7 +44,7 @@ Precedence, strongest first: NOT, AND, OR, IMPLIES, IFF. Implication is right-as
 
 Atoms are identifiers such as `P`, `rain`, or `is_valid`. Use parentheses to make complicated expressions unambiguous.
 
-## Example
+## Usage
 
 ```text
 Premises:
@@ -64,17 +62,3 @@ The prover attempts to refute:
 ```
 
 A successful proof derives `{}` (the empty clause), which represents contradiction.
-
-## What makes this version stronger?
-
-- Unit propagation is part of the search loop, not an unused utility.
-- Three search strategies can be compared.
-- Tautological resolvents and duplicate clauses are rejected.
-- Subsumption removes clauses that cannot add useful search information.
-- Every derived clause records its two parent clauses and pivot.
-- The proof checker independently verifies the resolution chain.
-- Search statistics report generated clauses, resolution attempts, propagation steps, and peak active clauses.
-
-## Important limitation
-
-This is a propositional-logic prover. It does not reason about quantifiers, objects, arithmetic, or natural-language meaning. Resolution is complete for propositional logic, but search can still become expensive as formulas grow.
