@@ -1,4 +1,3 @@
-"""Command-line interface for the theorem prover."""
 import argparse
 from logic import LogicSyntaxError
 from prover import ResolutionProver, verify_proof
